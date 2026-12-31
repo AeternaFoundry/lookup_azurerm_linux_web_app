@@ -152,6 +152,10 @@ output "linux_web_app_lookup_virtual_network_backup_restore_enabled" {
   description = "Map of virtual_network_backup_restore_enabled values across all linux_web_app_lookup, keyed the same as var.linux_web_app_lookup except keys with no virtual_network_backup_restore_enabled are omitted"
   value       = { for k, v in data.azurerm_linux_web_app.linux_web_app_lookup : k => v.virtual_network_backup_restore_enabled if v.virtual_network_backup_restore_enabled != null }
 }
+output "linux_web_app_lookup_virtual_network_image_pull_enabled" {
+  description = "Map of virtual_network_image_pull_enabled values across all linux_web_app_lookup, keyed the same as var.linux_web_app_lookup except keys with no virtual_network_image_pull_enabled are omitted"
+  value       = { for k, v in data.azurerm_linux_web_app.linux_web_app_lookup : k => v.virtual_network_image_pull_enabled if v.virtual_network_image_pull_enabled != null }
+}
 output "linux_web_app_lookup_virtual_network_subnet_id" {
   description = "Map of virtual_network_subnet_id values across all linux_web_app_lookup, keyed the same as var.linux_web_app_lookup except keys with no virtual_network_subnet_id are omitted"
   value       = { for k, v in data.azurerm_linux_web_app.linux_web_app_lookup : k => v.virtual_network_subnet_id if v.virtual_network_subnet_id != null && length(v.virtual_network_subnet_id) > 0 }

@@ -22,7 +22,7 @@ EOT
         can(regex("^[0-9a-zA-Z-]{1,60}$", v.name))
       )
     ])
-    error_message = "[from validate.WebAppName: must match ^[0-9a-zA-Z-]{1,60}$]"
+    error_message = "may only contain alphanumeric characters and dashes and up to 60 characters in length"
   }
   validation {
     condition = alltrue([
